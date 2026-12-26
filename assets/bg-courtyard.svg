@@ -1,0 +1,107 @@
+<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hpNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141b33"/>
+      <stop offset="55%" stop-color="#263159"/>
+      <stop offset="100%" stop-color="#493b5c"/>
+    </linearGradient>
+    <linearGradient id="stoneWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a3c35"/>
+      <stop offset="100%" stop-color="#2f241f"/>
+    </linearGradient>
+    <linearGradient id="stoneFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b5b52"/>
+      <stop offset="100%" stop-color="#403530"/>
+    </linearGradient>
+    <clipPath id="gothicArch">
+      <path d="M165 290 L165 135 Q165 36 300 18 Q435 36 435 135 L435 290 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Hogwarts Stone Hall Wall -->
+  <rect width="600" height="420" fill="url(#stoneWall)"/>
+
+  <!-- Subtle Stone Brick Lines -->
+  <g stroke="#241b17" stroke-width="1.5" opacity="0.45">
+    <line x1="0" y1="60" x2="600" y2="60"/>
+    <line x1="0" y1="120" x2="600" y2="120"/>
+    <line x1="0" y1="180" x2="600" y2="180"/>
+    <line x1="0" y1="240" x2="600" y2="240"/>
+  </g>
+
+  <!-- House Banners Hanging Left & Right -->
+  <g stroke="#1f1410" stroke-width="2.5">
+    <!-- Left Crimson & Gold Banner -->
+    <polygon points="34,0 106,0 106,185 70,215 34,185" fill="#7c1d26"/>
+    <rect x="44" y="0" width="8" height="192" fill="#e5b14c" stroke="none"/>
+    <rect x="88" y="0" width="8" height="192" fill="#e5b14c" stroke="none"/>
+    <!-- Right Emerald & Silver Banner -->
+    <polygon points="494,0 566,0 566,185 530,215 494,185" fill="#1b4d3e"/>
+    <rect x="504" y="0" width="8" height="192" fill="#cbd5e1" stroke="none"/>
+    <rect x="548" y="0" width="8" height="192" fill="#cbd5e1" stroke="none"/>
+  </g>
+
+  <!-- Gothic Arch Window View to Castle & Starry Sky -->
+  <g clip-path="url(#gothicArch)">
+    <rect x="150" y="0" width="300" height="300" fill="url(#hpNight)"/>
+    <!-- Glowing Full Moon -->
+    <circle cx="378" cy="78" r="24" fill="#fef3c7" opacity="0.92"/>
+    <circle cx="378" cy="78" r="36" fill="#fde68a" opacity="0.22"/>
+    <!-- Twinkling Stars -->
+    <g fill="#fef08a">
+      <circle cx="215" cy="64" r="2.2"/>
+      <circle cx="255" cy="46" r="1.8"/>
+      <circle cx="310" cy="58" r="2.5"/>
+      <circle cx="235" cy="108" r="1.6"/>
+      <circle cx="408" cy="118" r="2"/>
+    </g>
+    <!-- Distant Hogwarts Castle Silhouette -->
+    <path d="M160 280 L160 205 L195 168 L215 205 L245 142 L268 188 L300 112 L332 188 L360 154 L388 198 L440 185 L440 280 Z" fill="#171d32"/>
+    <!-- Lit Tiny Castle Windows -->
+    <g fill="#fde047">
+      <rect x="296" y="156" width="6" height="9" rx="2"/>
+      <rect x="242" y="182" width="5" height="8" rx="1"/>
+      <rect x="356" y="190" width="5" height="8" rx="1"/>
+      <rect x="210" y="218" width="5" height="8" rx="1"/>
+      <rect x="322" y="212" width="5" height="8" rx="1"/>
+    </g>
+    <!-- Window Mullions -->
+    <g stroke="#2a1f1b" stroke-width="4" opacity="0.72">
+      <line x1="300" y1="18" x2="300" y2="290"/>
+      <line x1="232" y1="50" x2="232" y2="290"/>
+      <line x1="368" y1="50" x2="368" y2="290"/>
+      <line x1="165" y1="155" x2="435" y2="155"/>
+    </g>
+  </g>
+
+  <!-- Gothic Arch Stone Frame -->
+  <path d="M165 290 L165 135 Q165 36 300 18 Q435 36 435 135 L435 290" fill="none" stroke="#8c7566" stroke-width="12"/>
+  <path d="M165 290 L165 135 Q165 36 300 18 Q435 36 435 135 L435 290" fill="none" stroke="#241b17" stroke-width="3"/>
+
+  <!-- Floating Enchanted Candles -->
+  <g>
+    <!-- Candle 1 -->
+    <circle cx="148" cy="72" r="14" fill="#fde047" opacity="0.28"/>
+    <ellipse cx="148" cy="70" rx="3.5" ry="6" fill="#fef08a"/>
+    <rect x="144" y="76" width="8" height="22" rx="2" fill="#fffbeb" stroke="#241b17" stroke-width="1.6"/>
+    <!-- Candle 2 -->
+    <circle cx="452" cy="84" r="14" fill="#fde047" opacity="0.28"/>
+    <ellipse cx="452" cy="82" rx="3.5" ry="6" fill="#fef08a"/>
+    <rect x="448" y="88" width="8" height="24" rx="2" fill="#fffbeb" stroke="#241b17" stroke-width="1.6"/>
+    <!-- Candle 3 -->
+    <circle cx="210" cy="48" r="11" fill="#fde047" opacity="0.24"/>
+    <ellipse cx="210" cy="46" rx="3" ry="5" fill="#fef08a"/>
+    <rect x="207" y="51" width="6" height="17" rx="2" fill="#fffbeb" stroke="#241b17" stroke-width="1.4"/>
+    <!-- Candle 4 -->
+    <circle cx="395" cy="52" r="11" fill="#fde047" opacity="0.24"/>
+    <ellipse cx="395" cy="50" rx="3" ry="5" fill="#fef08a"/>
+    <rect x="392" y="55" width="6" height="17" rx="2" fill="#fffbeb" stroke="#241b17" stroke-width="1.4"/>
+  </g>
+
+  <!-- Stone Floor & Crimson Gold Carpet -->
+  <polygon points="0,286 600,286 600,420 0,420" fill="url(#stoneFloor)"/>
+  <line x1="0" y1="286" x2="600" y2="286" stroke="#241b17" stroke-width="3.5"/>
+  <!-- Royal Red Carpet Center -->
+  <polygon points="215,286 385,286 435,420 165,420" fill="#7c1d26" stroke="#e5b14c" stroke-width="4"/>
+  <polygon points="228,286 372,286 416,420 184,420" fill="none" stroke="#f5d076" stroke-width="1.5" stroke-dasharray="6 4"/>
+</svg>

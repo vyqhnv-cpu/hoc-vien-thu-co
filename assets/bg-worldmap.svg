@@ -1,0 +1,53 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hpDuskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222747"/>
+      <stop offset="55%" stop-color="#5a456b"/>
+      <stop offset="100%" stop-color="#d49c74"/>
+    </linearGradient>
+    <linearGradient id="hpGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e6b52"/>
+      <stop offset="100%" stop-color="#2e4438"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Enchanted Twilight Sky -->
+  <rect width="600" height="300" fill="url(#hpDuskSky)"/>
+
+  <!-- Stars & Crescent Moon -->
+  <circle cx="520" cy="40" r="16" fill="#fef3c7" opacity="0.9"/>
+  <circle cx="527" cy="36" r="14" fill="#2b2c4e"/>
+  <g fill="#fef08a" opacity="0.85">
+    <circle cx="70" cy="32" r="2"/>
+    <circle cx="155" cy="24" r="1.6"/>
+    <circle cx="290" cy="30" r="2.2"/>
+    <circle cx="410" cy="26" r="1.8"/>
+  </g>
+
+  <!-- Distant Hogwarts Castle & Scottish Highlands -->
+  <path d="M0 118 Q105 56 215 98 Q325 46 445 92 Q530 58 600 96 L600 160 L0 160 Z" fill="#3a3352"/>
+  <!-- Castle Spires Center-Left -->
+  <path d="M235 112 L235 76 L248 56 L260 76 L274 44 L288 76 L305 62 L318 84 L318 112 Z" fill="#231f36"/>
+  <rect x="272" y="72" width="4" height="6" fill="#fde047"/>
+  <rect x="246" y="84" width="4" height="5" fill="#fde047"/>
+
+  <!-- Enchanted Hills Ground -->
+  <path d="M0 116 Q170 96 315 114 Q470 128 600 108 L600 300 L0 300 Z" fill="url(#hpGround)"/>
+
+  <!-- Cobblestone Magical Path (Hogsmeade / Diagon Alley) -->
+  <path d="M40 245 C120 225, 115 140, 185 138 C265 136, 260 225, 345 225 C430 225, 420 138, 495 144 C545 148, 555 215, 530 248" fill="none" stroke="#6c594b" stroke-width="26" stroke-linecap="round"/>
+  <path d="M40 245 C120 225, 115 140, 185 138 C265 136, 260 225, 345 225 C430 225, 420 138, 495 144 C545 148, 555 215, 530 248" fill="none" stroke="#b8a28c" stroke-width="18" stroke-linecap="round" stroke-dasharray="14 6"/>
+
+  <!-- Forbidden Forest Pine Silhouettes & Lantern Posts -->
+  <g stroke="#1b1512" stroke-width="2">
+    <rect x="34" y="138" width="6" height="16" fill="#472d1b"/>
+    <polygon points="37,100 18,140 56,140" fill="#1f4232"/>
+    <rect x="562" y="116" width="6" height="16" fill="#472d1b"/>
+    <polygon points="565,80 546,118 584,118" fill="#1f4232"/>
+    <!-- Warm Glowing Street Lamps -->
+    <line x1="150" y1="152" x2="150" y2="178" stroke="#2c1e16" stroke-width="3"/>
+    <circle cx="150" cy="148" r="6" fill="#fde047"/>
+    <line x1="438" y1="214" x2="438" y2="240" stroke="#2c1e16" stroke-width="3"/>
+    <circle cx="438" cy="210" r="6" fill="#fde047"/>
+  </g>
+</svg>

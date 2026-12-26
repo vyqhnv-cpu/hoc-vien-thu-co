@@ -147,7 +147,7 @@ export const SKILL_MONSTERS = [
 
 export const Q6_WEAPONS = [
   { value: 'Đọc sách', label: 'Đọc sách', skillName: 'Thần Chú Cổ Thư', icon: '📚', dmg: 250 },
-  { value: 'Xem video/podcast', label: 'Xem video/podcast', skillName: 'Tưởng Ký Âm Thanh', icon: '🎧', dmg: 250 },
+  { value: 'Xem video/podcast', label: 'Xem video / podcast', skillName: 'Tưởng Ký Âm Thanh', icon: '🎧', dmg: 250 },
   { value: 'Đi học khóa', label: 'Đi học khóa', skillName: 'Lớp Học Pháp Thuật', icon: '🏫', dmg: 250 },
   { value: 'Hỏi người đi trước', label: 'Hỏi người đi trước', skillName: 'Thỉnh Giáo Giáo Sư', icon: '🧙', dmg: 250 },
   { value: 'Chưa làm gì cả', label: 'Chưa làm gì cả', skillName: 'Lumos Thử Sức', icon: '✨', dmg: 250 },
@@ -171,9 +171,9 @@ export const Q8_CHAINS = [
 
 export const Q9_SOURCES = [
   { value: 'Bạn bè giới thiệu', label: 'Bạn bè giới thiệu', spot: 'Quán Ba Cây Chổi', icon: '🍺' },
-  { value: 'TikTok/Facebook/YouTube', label: 'TikTok/Facebook/YouTube', spot: 'Nhật Báo Tiên Tri', icon: '🗞️' },
+  { value: 'TikTok/Facebook/YouTube', label: 'TikTok / Facebook / YouTube', spot: 'Nhật Báo Tiên Tri', icon: '🗞️' },
   { value: 'Review trên mạng', label: 'Review trên mạng', spot: 'Khu Hạn Chế', icon: '📜' },
-  { value: 'Lên Shopee/Tiki tự tìm', label: 'Lên Shopee/Tiki tự tìm', spot: 'Hẻm Xéo', icon: '🛍️' },
+  { value: 'Lên Shopee/Tiki tự tìm', label: 'Lên Shopee / Tiki tự tìm', spot: 'Hẻm Xéo', icon: '🛍️' },
   { value: 'Hiệu sách', label: 'Hiệu sách', spot: 'Phú Quý & Cơ Hàn', icon: '🏛️' },
 ];
 

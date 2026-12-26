@@ -12,7 +12,7 @@ import {
   Q12_TIME_SLOTS,
   Q13_VALUES,
   Q14_RELIGION,
-} from './data.js?v=25';
+} from './data.js?v=29';
 import { CHIBI_OPTIONS, renderChibiSVG } from './chibiAvatar.js?v=15';
 import { renderMonsterSVG, renderCaptureBagSVG, renderChainedChestSVG, renderLandmarkSVG, renderBookChestSVG, renderErisedMirrorSVG, renderCrystalBallSVG, renderBarrierMonsterSVG } from './monsterSprites.js?v=23';
 import { soundEngine } from './audio.js?v=22';
@@ -123,17 +123,19 @@ function validateRealVietnameseName(raw) {
 function validateQ5Situation(raw) {
   const text = (raw || '').trim().replace(/\s+/g, ' ');
   if (!text) {
-    return '🦉 Câu 5 là bắt buộc để Phá Khiên Boggart! Hãy kể ngắn gọn 1 tình huống gần đây (ít nhất 5 từ thật) nhé.';
+    return '🦉 Câu 5 là bắt buộc để Phá Khiên Boggart! Hãy kể ngắn gọn 1 tình huống gần đây (ít nhất 5 từ & 20 ký tự) nhé.';
   }
   const lower = text.toLowerCase();
 
-  if (/(.)\1{3,}/.test(lower) || /\b(test|asdf|qwer|zxcv|hjkl|1234|abcd|hihi|haha|ok|ko|khong)\b/.test(lower)) {
+  // Chỉ chặn spam gõ bừa / từ thử nghiệm, cho phép viết tắt tự nhiên (hok, đc, ko, dc, k, vs...)
+  if (/(.)\1{4,}/.test(lower) || /\b(test|asdf|qwer|zxcv|hjkl|1234|abcd)\b/.test(lower)) {
     return '🦉 Thần chú Phá Khiên chưa linh nghiệm! Hãy chia sẻ 1 tình huống thật sự thay vì nhập từ thử nghiệm nhé.';
   }
 
-  const words = text.split(' ').filter((w) => /[a-zA-ZÀ-ỹ]{2,}/.test(w));
+  // Tính cả từ viết tắt ngắn có ít nhất 1 chữ cái (VD: k, ko, dc, đc, hok...)
+  const words = text.split(' ').filter((w) => /[a-zA-ZÀ-ỹ]/.test(w));
   if (text.length < 20 || words.length < 5) {
-    return `🦉 Hãy kể cụ thể hơn một chút (ít nhất 5 từ & 20 ký tự — hiện có ${words.length}/5 từ) để đủ lực Phá Khiên Boggart!`;
+    return `🦉 Hãy kể cụ thể hơn một chút (ít nhất 5 từ & 20 ký tự — hiện có ${words.length}/5 từ, ${text.length}/20 ký tự) để đủ lực Phá Khiên Boggart!`;
   }
 
   const uniqueWords = new Set(words.map((w) => w.toLowerCase()));
@@ -141,6 +143,42 @@ function validateQ5Situation(raw) {
     return '🦉 Đừng lặp lại cùng một từ nhé! Hãy kể ngắn gọn 1 tình huống gần đây bạn gặp phải.';
   }
   return '';
+}
+
+function validateZaloPhone(raw) {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) {
+    return {
+      error: '🦉 Vui lòng nhập số Zalo của bạn để Cú Tuyết gửi File PDF Review Sách nhé!',
+      normalized: '',
+    };
+  }
+  if (/[^\d\s.\-+]/.test(trimmed)) {
+    return {
+      error: '🦉 Số Zalo không hợp lệ (chỉ nhập chữ số, VD: 0987654321), đừng nhập chữ cái hay ký tự lạ nhé!',
+      normalized: '',
+    };
+  }
+  let digits = trimmed.replace(/[\s.\-]/g, '');
+  if (digits.startsWith('+84')) digits = '0' + digits.slice(3);
+  else if (digits.startsWith('84') && digits.length === 11) digits = '0' + digits.slice(2);
+
+  if (!/^0(3|5|7|8|9)\d{8}$/.test(digits)) {
+    return {
+      error: '🦉 Số Zalo chưa đúng định dạng số điện thoại Việt Nam (10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09). Bạn kiểm tra lại nhé!',
+      normalized: '',
+    };
+  }
+
+  const dummyNumbers = new Set(['0912345678', '0987654321', '0345678901', '0901234567']);
+  if (/(\d)\1{6,}/.test(digits) || dummyNumbers.has(digits)) {
+    return {
+      error: '🦉 Số Zalo này giống số mẫu/số ảo quá! Hãy nhập đúng số Zalo thật để nhận File PDF Review Sách nhé.',
+      normalized: '',
+    };
+  }
+
+  return { error: '', normalized: digits };
 }
 
 function init() {
@@ -458,8 +496,15 @@ function renderStage0() {
       render();
       return;
     }
-    if (state.answers.q2 === 'Khác' && (state.otherInputs.q2 || '').trim()) {
-      state.answers.q2 = `Khác: ${state.otherInputs.q2.trim()}`;
+    if (state.answers.q2 === 'Khác' || (state.answers.q2 || '').startsWith('Khác:')) {
+      const otherText = (state.otherInputs.q2 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Khác" ở Câu 2 — vui lòng nhập công việc hiện tại của bạn nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
+      state.answers.q2 = `Khác: ${otherText}`;
     }
     state.errorMsg = '';
     state.stage = 1;
@@ -657,9 +702,16 @@ function renderStage1CatchMonsters() {
       render();
       return;
     }
-    if (list.some((v) => v === 'Khác' || v.startsWith('Khác:')) && (state.otherInputs.q3 || '').trim()) {
+    if (list.some((v) => v === 'Khác' || v.startsWith('Khác:'))) {
+      const otherText = (state.otherInputs.q3 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Khác" ở Câu 3 — vui lòng nhập tên kỹ năng bạn đang thiếu nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
       state.answers.q3 = list.map((v) =>
-        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${state.otherInputs.q3.trim()}` : v
+        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${otherText}` : v
       );
     }
     addPower('q3', 200, '+200 Điểm Nhà ⚡');
@@ -1147,9 +1199,17 @@ function renderStage1BossFinalQ6() {
   });
 
   rootEl.querySelector('#s1FinishBoss').addEventListener('click', () => {
-    if (Array.isArray(state.answers.q6) && (state.otherInputs.q6 || '').trim()) {
-      state.answers.q6 = state.answers.q6.map((v) =>
-        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${state.otherInputs.q6.trim()}` : v
+    const q6List = Array.isArray(state.answers.q6) ? state.answers.q6 : [];
+    if (q6List.some((v) => v === 'Khác' || v.startsWith('Khác:'))) {
+      const otherText = (state.otherInputs.q6 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Phép thuật khác" ở Câu 6 — vui lòng nhập cách bạn đã từng thử nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
+      state.answers.q6 = q6List.map((v) =>
+        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${otherText}` : v
       );
     }
     state.finisherHits = 0;
@@ -1635,6 +1695,8 @@ function renderStage2Q9() {
         }
       </div>
 
+      ${state.errorMsg ? `<div class="validation-msg">${state.errorMsg}</div>` : ''}
+
       <div class="action-bar">
         <button class="btn btn-outline" id="s2BackQ9" type="button">← Đại Sảnh</button>
         <button class="btn btn-primary" id="s2NextQ9" type="button">📖 Mở Cuốn Cổ Thư →</button>
@@ -1693,9 +1755,17 @@ function renderStage2Q9() {
   });
 
   rootEl.querySelector('#s2NextQ9').addEventListener('click', () => {
-    if (Array.isArray(state.answers.q9) && (state.otherInputs.q9 || '').trim()) {
-      state.answers.q9 = state.answers.q9.map((v) =>
-        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${state.otherInputs.q9.trim()}` : v
+    const q9List = Array.isArray(state.answers.q9) ? state.answers.q9 : [];
+    if (q9List.some((v) => v === 'Khác' || v.startsWith('Khác:'))) {
+      const otherText = (state.otherInputs.q9 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Nơi khác" ở Câu 9 — vui lòng nhập nơi bạn thường tìm sách nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
+      state.answers.q9 = q9List.map((v) =>
+        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${otherText}` : v
       );
     }
     state.subStep = 1;
@@ -2289,9 +2359,16 @@ function renderStage4Q13() {
       render();
       return;
     }
-    if (list.some((v) => v === 'Khác' || v.startsWith('Khác:')) && (state.otherInputs.q13 || '').trim()) {
+    if (list.some((v) => v === 'Khác' || v.startsWith('Khác:'))) {
+      const otherText = (state.otherInputs.q13 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Giá trị khác" ở Câu 13 — vui lòng nhập điều quan trọng nhất với bạn nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
       state.answers.q13 = list.map((v) =>
-        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${state.otherInputs.q13.trim()}` : v
+        v === 'Khác' || v.startsWith('Khác:') ? `Khác: ${otherText}` : v
       );
     }
     state.subStep = 1;
@@ -2392,8 +2469,15 @@ function renderStage4Q14() {
       render();
       return;
     }
-    if (state.answers.q14 === 'Khác' && (state.otherInputs.q14 || '').trim()) {
-      state.answers.q14 = `Khác: ${state.otherInputs.q14.trim()}`;
+    if (state.answers.q14 === 'Khác' || (state.answers.q14 || '').startsWith('Khác:')) {
+      const otherText = (state.otherInputs.q14 || '').trim();
+      if (!otherText) {
+        state.errorMsg = '🦉 Bạn đã chọn "Khác" ở Câu 14 — vui lòng nhập tôn giáo / tín ngưỡng của bạn nhé!';
+        soundEngine.playHurt();
+        render();
+        return;
+      }
+      state.answers.q14 = `Khác: ${otherText}`;
     }
     state.stage = 4;
     state.subStep = 0;
@@ -2442,11 +2526,10 @@ function renderResultStage() {
 
       <div class="section-card">
         <div class="section-title">
-          <span>15. Để nhận File PDF Review Sách, bạn để lại Zalo hoặc email nhé</span>
-          <span class="badge-tag opt">Không bắt buộc</span>
+          <span>15. Để nhận File PDF Review Sách, bạn để lại số Zalo nhé</span>
         </div>
         <p class="helper-text">Mình chỉ dùng để gửi quà và thông báo khi review đầu tiên ra mắt.</p>
-        <input id="q15Input" class="text-input" placeholder="Số Zalo hoặc Email của bạn..." value="${escapeHtml(state.answers.q15_contact || '')}" ${state.submitting || state.submitted ? 'disabled' : ''} />
+        <input id="q15Input" class="text-input" type="tel" inputmode="tel" placeholder="Nhập số Zalo của bạn (VD: 0912345678)..." value="${escapeHtml(state.answers.q15_contact || '')}" ${state.submitting || state.submitted ? 'disabled' : ''} />
         <button class="btn btn-primary btn-full" id="submitFinalBtn" style="margin-top:9px" type="button" ${state.submitting || state.submitted ? 'disabled' : ''}>
           ${
             state.submitting
@@ -2510,7 +2593,17 @@ function renderResultStage() {
     // Chống bấm gửi trùng nhiều lần
     if (state.submitting || state.submitted) return;
 
-    state.answers.q15_contact = (q15Input ? q15Input.value : '').trim();
+    const rawZalo = q15Input ? q15Input.value : '';
+    const { error: zaloError, normalized } = validateZaloPhone(rawZalo);
+    if (zaloError) {
+      state.answers.q15_contact = rawZalo.trim();
+      state.submitError = zaloError;
+      soundEngine.playHurt();
+      render();
+      return;
+    }
+
+    state.answers.q15_contact = normalized;
     state.submitting = true;
     state.submitError = '';
     render();

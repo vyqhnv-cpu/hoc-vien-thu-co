@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Học Viện Thư Cổ — Hành Trình Phù Thủy Đọc Sách</title>
+  <meta name="description" content="Webgame khảo sát RPG 3 phút: chọn Nhà, bắt Boggart kỹ năng và nhận ngay Thẻ Phù Thủy The World + File PDF Review Sách thiết kế riêng cho bạn!" />
+  <meta name="theme-color" content="#5e1720" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/og-cover.png" />
+
+  <!-- Open Graph (Facebook / Zalo / Messenger) -->
+  <!-- Lưu ý: Sau khi deploy lên Vercel, bạn nên thay /assets/og-cover.png thành URL đầy đủ https://ten-mien-cua-ban.vercel.app/assets/og-cover.png để Zalo & Facebook hiển thị ảnh ổn định nhất -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Học Viện Thư Cổ" />
+  <meta property="og:title" content="Học Viện Thư Cổ — Hành Trình Phù Thủy Đọc Sách 🪄" />
+  <meta property="og:description" content="Chọn Nhà, bắt Boggart kỹ năng và mở khóa ngay Thẻ Phù Thủy The World + File PDF Review Sách thiết kế riêng cho bạn (chỉ mất 3 phút)!" />
+  <meta property="og:image" content="/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Học Viện Thư Cổ — Hành Trình Phù Thủy Đọc Sách" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Học Viện Thư Cổ — Hành Trình Phù Thủy Đọc Sách 🪄" />
+  <meta name="twitter:description" content="Chọn Nhà, bắt Boggart kỹ năng và nhận ngay Thẻ Phù Thủy + File PDF Review Sách độc quyền!" />
+  <meta name="twitter:image" content="/assets/og-cover.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel:wght@700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=28" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top Hogwarts HUD -->
+    <header class="rpg-hud">
+      <div class="stage-steps" id="stageSteps" aria-label="5 chặng học viện"></div>
+      <div class="hud-right">
+        <div class="power-badge" id="powerBadge" title="Điểm Pháp Lực Nhà">
+          <span class="power-icon">⚡</span>
+          <span id="powerValue">1000</span>
+        </div>
+        <button class="sound-btn" id="soundToggle" type="button" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Game Screen Root -->
+    <main class="game-body" id="gameRoot"></main>
+
+    <!-- Floating Damage / Points Layer -->
+    <div class="fx-layer" id="fxLayer"></div>
+  </div>
+
+  <!-- Founder Data Modal -->
+  <div class="modal-backdrop hidden" id="dataModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🦉 Dữ Liệu Khảo Sát (Chế độ Founder)</h3>
+        <button class="sound-btn" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <p class="modal-desc">Toàn bộ 15 câu hỏi + Họ tên thật + Độ nghiêm túc đã được ánh xạ sạch sẽ sang JSON/CSV:</p>
+      <pre class="json-preview" id="jsonPreview"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="copyJsonBtn" type="button">📋 Copy JSON</button>
+        <button class="btn btn-primary btn-sm" id="downloadCsvBtn" type="button">⬇ Tải CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js?v=28"></script>
+</body>
+</html>
